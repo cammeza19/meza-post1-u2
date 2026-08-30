@@ -5,28 +5,20 @@ import java.util.List;
 public class Main {
     public static void main(String[] args) {
         List<GradeRecord> records = List.of(
-            new GradeRecord("101", "Camila Meza", "Patrones de Diseño", 4.8),
-            new GradeRecord("102", "Yesid Garcia", "Patrones de Diseño", 4.5),
-            new GradeRecord("103", "Karen Lopez", "Patrones de Diseño", 4.7)
+            new GradeRecord("20231001", "Ana Torres", "IS-301", 4.2),
+            new GradeRecord("20231002", "Luis Rey", "IS-301", 3.8),
+            new GradeRecord("20231003", "Marta Diaz", "IS-301", 4.7)
         );
 
-        String[] formats = {"pdf", "excel", "html"};
+        ReportExportService exportService = new ReportExportService();
 
-        for (String format : formats) {
-            System.out.println("==========================================");
-            System.out.println("GENERANDO REPORTE EN FORMATO: " + format.toUpperCase());
-            System.out.println("==========================================");
+        System.out.println("=== Exportación PDF ===");
+        System.out.println(exportService.export("pdf", records, "UDES"));
 
-            ReportFormatFactory factory = ReportFactoryRegistry.getFactory(format);
-            
-            ReportHeaderFooter headerFooter = factory.createHeaderFooter();
-            ReportBody body = factory.createBody();
+        System.out.println("=== Exportación Excel ===");
+        System.out.println(exportService.export("excel", records, "UDES"));
 
-            headerFooter.renderHeader("Reporte de Calificaciones Académicas");
-            body.renderBody(records);
-            headerFooter.renderFooter("Página 1 de 1");
-            
-            System.out.println();
-        }
+        System.out.println("=== Exportación HTML ===");
+        System.out.println(exportService.export("html", records, "UDES"));
     }
 }

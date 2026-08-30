@@ -4,10 +4,13 @@ import java.util.List;
 
 public class HtmlReportBody implements ReportBody {
     @Override
-    public void renderBody(List<GradeRecord> records) {
-        System.out.println("[HTML BODY] <table> " + records.size() + " filas </table>");
+    public String render(List<GradeRecord> records) {
+        StringBuilder sb = new StringBuilder("[HTML: cuerpo] <table>\n");
         for (GradeRecord r : records) {
-            System.out.println("   - <tr><td>" + r.studentName() + "</td><td>" + r.grade() + "</td></tr>");
+            sb.append(String.format("   <tr><td>%s</td><td>%s</td><td>%.1f</td></tr>\n", 
+                r.studentName(), r.courseCode(), r.grade()));
         }
+        sb.append("</table>");
+        return sb.toString();
     }
 }

@@ -4,10 +4,12 @@ import java.util.List;
 
 public class PdfReportBody implements ReportBody {
     @Override
-    public void renderBody(List<GradeRecord> records) {
-        System.out.println("[PDF BODY] Renderizando tabla con " + records.size() + " registros.");
+    public String render(List<GradeRecord> records) {
+        StringBuilder sb = new StringBuilder("[PDF: cuerpo]\n");
         for (GradeRecord r : records) {
-            System.out.println("   - " + r.studentId() + " | " + r.studentName() + " | Nota: " + r.grade());
+            sb.append(String.format("   - %s | %s | %s | Nota: %.1f\n", 
+                r.studentId(), r.studentName(), r.courseCode(), r.grade()));
         }
+        return sb.toString();
     }
 }
