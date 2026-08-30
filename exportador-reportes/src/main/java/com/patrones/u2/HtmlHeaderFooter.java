@@ -1,10 +1,13 @@
 package com.patrones.u2;
 
 public class HtmlHeaderFooter implements ReportHeaderFooter {
-    public String renderHeader(String institutionName) {
-        return "[HTML: encabezado] <header>" + institutionName + " - Portal de Estudiantes</header>";
+    @Override
+    public void renderHeader(String institutionName) {
+        System.out.println("[HTML HEADER] <header>" + institutionName + "</header>");
     }
-    public String renderFooter(int pageNumber) {
-        return "[HTML: pie] <footer>Vista " + pageNumber + " generada dinamicamente</footer>";
+
+    @Override
+    public void renderFooter(String pageInfo) {
+        System.out.println("[HTML FOOTER] <footer>" + pageInfo + "</footer>");
     }
 }

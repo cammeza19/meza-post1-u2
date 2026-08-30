@@ -3,11 +3,11 @@ package com.patrones.u2;
 import java.util.List;
 
 public class ExcelReportBody implements ReportBody {
-    public String render(List<GradeRecord> records) {
-        StringBuilder sb = new StringBuilder("[XLSX: cuerpo] Estudiante; Curso; Nota\n");
+    @Override
+    public void renderBody(List<GradeRecord> records) {
+        System.out.println("[EXCEL BODY] Generando celdas para " + records.size() + " registros.");
         for (GradeRecord r : records) {
-            sb.append(String.format("  %s; %s; %.1f\n", r.getStudentName(), r.getCourseCode(), r.getGrade()));
+            System.out.println("   - Cell[" + r.studentId() + ", " + r.studentName() + ", " + r.grade() + "]");
         }
-        return sb.toString();
     }
 }

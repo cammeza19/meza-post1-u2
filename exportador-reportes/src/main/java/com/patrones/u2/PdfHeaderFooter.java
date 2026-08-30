@@ -1,10 +1,13 @@
 package com.patrones.u2;
 
 public class PdfHeaderFooter implements ReportHeaderFooter {
-    public String renderHeader(String institutionName) {
-        return "[PDF: encabezado] " + institutionName + " - Acta de Calificaciones (membrete institucional)";
+    @Override
+    public void renderHeader(String institutionName) {
+        System.out.println("[PDF HEADER] " + institutionName);
     }
-    public String renderFooter(int pageNumber) {
-        return "[PDF: pie] Pagina " + pageNumber + " - documento apto para firma digital";
+
+    @Override
+    public void renderFooter(String pageInfo) {
+        System.out.println("[PDF FOOTER] " + pageInfo);
     }
 }

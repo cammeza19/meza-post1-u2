@@ -1,10 +1,13 @@
 package com.patrones.u2;
 
 public class ExcelHeaderFooter implements ReportHeaderFooter {
-    public String renderHeader(String institutionName) {
-        return "[XLSX: encabezado] Hoja: " + institutionName + " - Notas (fila congelada)";
+    @Override
+    public void renderHeader(String institutionName) {
+        System.out.println("[EXCEL HEADER] " + institutionName);
     }
-    public String renderFooter(int pageNumber) {
-        return "[XLSX: pie] Total de filas exportadas en hoja " + pageNumber;
+
+    @Override
+    public void renderFooter(String pageInfo) {
+        System.out.println("[EXCEL FOOTER] " + pageInfo);
     }
 }
