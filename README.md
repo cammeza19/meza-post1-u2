@@ -38,4 +38,5 @@ exportador-reportes/
                         ├── HtmlReportBody.java        # Producto Concreto HTML
                         ├── HtmlReportFactory.java     # Fábrica Concreta HTML
                         ├── ReportFactoryRegistry.java # Registro dinámico de fábricas
+                        ├── ReportExportService.java   # Servicio orquestador cliente
                         └── Main.java                  # Clase cliente de demostración
