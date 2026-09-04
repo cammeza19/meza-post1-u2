@@ -36,32 +36,3 @@ Java 17, Apache Maven, VS Code, Git, GitHub.
 ## Conclusiones
 La implementación de este proyecto permitió comprender la diferencia práctica entre seleccionar un patrón por intuición y fundamentarlo mediante decisiones de arquitectura. Mientras que Abstract Factory garantiza la coherencia entre familias de productos acoplados y Builder simplifica la creación de objetos complejos con validación de estado, el análisis crítico de Singleton demostró que no toda estructura global requiere instanciación única. Evaluar la extensibilidad y el cumplimiento de principios como OCP es esencial para construir software mantenible y escalable.
 
----
-
-## Estructura del Proyecto
-
-```text
-exportador-reportes/
-└── src/
-    └── main/
-        └── java/
-            └── com/
-                └── patrones/
-                    └── u2/
-                        ├── GradeRecord.java           # Modelo de datos
-                        ├── ExportConfig.java          # Configuración compleja con Builder (Parte 2)
-                        ├── ReportHeaderFooter.java    # Interfaz Producto Encabezado/Pie
-                        ├── ReportBody.java            # Interfaz Producto Cuerpo
-                        ├── ReportFormatFactory.java   # Interfaz Fábrica Abstracta
-                        ├── PdfHeaderFooter.java       # Producto Concreto PDF
-                        ├── PdfReportBody.java         # Producto Concreto PDF
-                        ├── PdfReportFactory.java      # Fábrica Concreta PDF
-                        ├── ExcelHeaderFooter.java     # Producto Concreto Excel
-                        ├── ExcelReportBody.java       # Producto Concreto Excel
-                        ├── ExcelReportFactory.java     # Fábrica Concreta Excel
-                        ├── HtmlHeaderFooter.java      # Producto Concreto HTML
-                        ├── HtmlReportBody.java        # Producto Concreto HTML
-                        ├── HtmlReportFactory.java     # Fábrica Concreta HTML
-                        ├── ReportFactoryRegistry.java # Registro dinámico de fábricas
-                        ├── ReportExportService.java   # Servicio orquestador cliente
-                        └── Main.java                  # Clase cliente de demostración
